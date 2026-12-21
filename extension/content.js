@@ -4,18 +4,18 @@
   if (location.origin !== 'https://github.com') return;
 
   const rowSelector = '.notifications-list-item';
-  const marker = '[data-inboxlens-row]';
+  const marker = '[data-xytlxnoticesift-row]';
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(`
-    html:has(#inboxlens-panel) .notifications-list-item[data-inboxlens-row="hidden"] {display:none!important}
-    html:has(#inboxlens-panel) .notifications-list-item[data-inboxlens-row="priority"] {
+    html:has(#xytlxnoticesift-panel) .notifications-list-item[data-xytlxnoticesift-row="hidden"] {display:none!important}
+    html:has(#xytlxnoticesift-panel) .notifications-list-item[data-xytlxnoticesift-row="priority"] {
       box-shadow:inset 4px 0 #14a78b!important;
     }
   `);
 
   function makePanel() {
     const host = document.createElement('div');
-    host.id = 'inboxlens-panel';
+    host.id = 'xytlxnoticesift-panel';
     host.lang = 'zh-CN';
     host.setAttribute('data-turbo-temporary','');
     const root = host.attachShadow({mode:'open'});
@@ -56,9 +56,9 @@
       return el;
     }
     const region = add(root,'section');
-    region.setAttribute('aria-label','InboxLens 通知筛选');
+    region.setAttribute('aria-label','XytlxNoticeSift 通知筛选');
     const top = add(region,'div');
-    add(top,'b','InboxLens').prepend(InboxFilters.icon('logo'));
+    add(top,'b','XytlxNoticeSift').prepend(InboxFilters.icon('logo'));
     add(top,'small','本地只读 · 专注模式突出开放和重新打开的通知');
     const undo = add(top,'button','撤销');
     undo.prepend(InboxFilters.icon('undo'));
@@ -80,9 +80,9 @@
 
   // Clean detached rows too, in case GitHub reuses or caches the same nodes.
   function release() {
-    for (const el of marked) el.removeAttribute('data-inboxlens-row');
+    for (const el of marked) el.removeAttribute('data-xytlxnoticesift-row');
     marked.clear();
-    for (const el of document.querySelectorAll(marker)) el.removeAttribute('data-inboxlens-row');
+    for (const el of document.querySelectorAll(marker)) el.removeAttribute('data-xytlxnoticesift-row');
   }
 
   function unmount() {
@@ -137,7 +137,7 @@
       }
       const active = new Set(warning ? [] : entries.map(([el])=>el));
       for (const el of [...marked,...document.querySelectorAll(marker)]) {
-        if (!active.has(el)) el.removeAttribute('data-inboxlens-row');
+        if (!active.has(el)) el.removeAttribute('data-xytlxnoticesift-row');
       }
       marked = active;
       panel.filters.update(entries,warning);

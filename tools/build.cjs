@@ -9,10 +9,10 @@ const parts = {
   styles:read('demo/style.css'),core:read('extension/core.js'),
   filters:read('extension/filters.js'),demo:read('demo/demo.js')
 };
-const output = read('demo/index.html').replace(/{{(\w+)}}/g,(_,name)=>{
+const output = read('demo/index.html').replace('</body>',()=>'<!--\n'+read('LICENSE').replace(/\r\n/g,'\n')+'\n-->\n</body>').replace(/{{(\w+)}}/g,(_,name)=>{
   assert.ok(Object.hasOwn(parts,name),'Unknown placeholder '+name);
   return parts[name];
 });
-if (process.argv.includes('--check')) assert.equal(read('InboxLens.html')===output,true,'Run node tools/build.cjs');
-else fs.writeFileSync(path.join(root,'InboxLens.html'),output);
-console.log('InboxLens',version,Buffer.byteLength(output),'bytes');
+if (process.argv.includes('--check')) assert.equal(read('XytlxNoticeSift.html')===output,true,'Run node tools/build.cjs');
+else fs.writeFileSync(path.join(root,'XytlxNoticeSift.html'),output);
+console.log('XytlxNoticeSift',version,Buffer.byteLength(output),'bytes');

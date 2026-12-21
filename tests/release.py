@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]).resolve()
-ASSETS = {'InboxLens.html', 'InboxLens-Extension.zip', 'InboxLens-Source.zip'}
+ASSETS = {'XytlxNoticeSift.html', 'XytlxNoticeSift-Extension.zip', 'XytlxNoticeSift-Source.zip'}
 SUMS = 'SHA256SUMS.txt'
 
 
@@ -25,7 +25,7 @@ def verify():
     want = {hashlib.sha256((OUT / n).read_bytes()).hexdigest() + '  ' + n for n in ASSETS}
     lines = (OUT / SUMS).read_text(encoding='utf8').splitlines()
     check(len(lines) == len(want) and set(lines) == want, 'bad checksum list')
-    check((OUT / 'InboxLens.html').read_bytes() == (ROOT / 'InboxLens.html').read_bytes(), 'HTML drift')
+    check((OUT / 'XytlxNoticeSift.html').read_bytes() == (ROOT / 'XytlxNoticeSift.html').read_bytes(), 'HTML drift')
     tracked = subprocess.check_output(['git','ls-files','-z'], cwd=ROOT).decode().strip(chr(0)).split(chr(0))
     source = {n: ROOT / n for n in tracked}
     ext = {k[10:]: v for k, v in source.items() if k.startswith('extension/')}
@@ -36,7 +36,7 @@ def verify():
     with tempfile.TemporaryDirectory(dir=dest, prefix='unpacked-') as tmp:
         temp = Path(tmp)
         for name, files in [('Source',source),('Extension',ext)]:
-            with zipfile.ZipFile(OUT / f'InboxLens-{name}.zip') as archive:
+            with zipfile.ZipFile(OUT / f'XytlxNoticeSift-{name}.zip') as archive:
                 entries = archive.namelist()
                 check(len(entries) == len(set(n.casefold() for n in entries)), 'duplicate paths')
                 check(set(entries)==set(files), f'{name} file list mismatch {set(entries)^set(files)}')
@@ -61,11 +61,11 @@ def verify():
             subprocess.run(['node', *args], check=True, cwd=source_dir)
         node('--test')
         node('tools/build.cjs')
-        check((source_dir/'InboxLens.html').read_bytes()==(OUT/'InboxLens.html').read_bytes(),'build drift')
+        check((source_dir/'XytlxNoticeSift.html').read_bytes()==(OUT/'XytlxNoticeSift.html').read_bytes(),'build drift')
         demo_dir = temp/'离线 试用'
         demo_dir.mkdir()
-        standalone = demo_dir/'InboxLens.html'
-        standalone.write_bytes((OUT/'InboxLens.html').read_bytes())
+        standalone = demo_dir/'XytlxNoticeSift.html'
+        standalone.write_bytes((OUT/'XytlxNoticeSift.html').read_bytes())
         node('tests/demo.cjs',standalone)
         node('tests/extension.cjs',temp/'Extension')
     print('PASS SHA-256, both ZIPs, rebuild, moved file and unpacked MV3 extension')

@@ -1,12 +1,12 @@
-InboxLens 0.1.0  |  电脑端安装说明
+XytlxNoticeSift 0.1.1  |  电脑端安装说明
 
-只想试用？双击单独提供的 InboxLens.html，用 Edge 或 Chrome 打开。
+只想试用？双击单独提供的 XytlxNoticeSift.html，用 Edge 或 Chrome 打开。
 点“专注模式”，第一屏示例应从 8 条变成 5 条。点“恢复全部”回到 8 条。
 示例可以展开看原因，不会登录 GitHub。
 
 在自己的 GitHub 通知页使用
 
-1. 请用来自可信来源的 InboxLens-Extension.zip。右键选“全部解压缩”，
+1. 请用来自可信来源的 XytlxNoticeSift-Extension.zip。右键选“全部解压缩”，
    放到准备长期保留的位置。确认打开文件夹后能直接看到 manifest.json。
    不要直接打开这个 JSON 文件，也不要选择压缩包或源码包。
 2. 复制以下对应地址，粘贴到电脑浏览器顶部的地址栏，按回车。
@@ -14,9 +14,9 @@ InboxLens 0.1.0  |  电脑端安装说明
    Chrome  chrome://extensions/
 3. 打开“开发人员模式”或“开发者模式”，点“加载解压缩的扩展”
    或“加载已解压的扩展程序”。选择第 1 步包含 manifest.json 的文件夹。
-   看到 InboxLens 扩展卡片并处于启用状态，即已加载。请保留该目录。
-4. 打开或刷新 https://github.com/notifications ，页面上会出现 InboxLens 筛选栏。
-   GitHub 本身需要网络和登录。InboxLens 不需要输入密码、令牌或其他凭据。
+   看到 XytlxNoticeSift 扩展卡片并处于启用状态，即已加载。请保留该目录。
+4. 打开或刷新 https://github.com/notifications ，页面上会出现 XytlxNoticeSift 筛选栏。
+   GitHub 本身需要网络和登录。XytlxNoticeSift 不需要输入密码、令牌或其他凭据。
    为支持站内无刷新切换，扩展可在 github.com 运行，只在通知页处理列表。
 
 怎么用和怎么退
@@ -28,7 +28,7 @@ InboxLens 0.1.0  |  电脑端安装说明
   自己点击原站通知或操作按钮仍会触发 GitHub 原有行为。
 • 没有筛选栏时请检查扩展已启用、允许访问 github.com，然后刷新通知页。
   若提示结构变化或无明确状态，保留原页。不要反复点击原站的完成按钮。
-• 移除时在扩展管理页找到 InboxLens，选择“删除”并刷新通知页。
+• 移除时在扩展管理页找到 XytlxNoticeSift，选择“删除”并刷新通知页。
   更新请保留旧目录，移除旧版再按原步骤加载新版。需要回退时反向操作。
 
 此为本地开源版。仅在隔离浏览器中用虚构页面测试，未验证真实登录账号。

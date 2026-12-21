@@ -3,7 +3,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 
 session(path.resolve(process.argv[2] || 'extension'),async page=>{
-  const host = page.locator('#inboxlens-panel');
+  const host = page.locator('#xytlxnoticesift-panel');
   const button = label => host.getByRole('button',{name:new RegExp('^'+label)});
   const choose = label => button(label).click();
   const status = host.getByRole('status');
@@ -29,7 +29,7 @@ session(path.resolve(process.argv[2] || 'extension'),async page=>{
   await rows(page,'abcdefghij');
   assert.equal(await host.getByRole('checkbox').isChecked(),true);
   assert.equal(await page.evaluate(()=>saved.every((el,i)=>el===list.children[i] && el.outerHTML===original[i])),true);
-  assert.equal(await page.locator('input:checked').count(),1,'only the InboxLens keep-unknown control');
+  assert.equal(await page.locator('input:checked').count(),1,'only the XytlxNoticeSift keep-unknown control');
   assert.equal(await page.locator('li input:checked').count(),0);
   assert.deepEqual(await page.evaluate(()=>effects),[]);
   console.log('PASS visible icons, false positives, all filters, undo, unchanged DOM and controls');

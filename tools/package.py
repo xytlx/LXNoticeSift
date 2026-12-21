@@ -12,8 +12,9 @@ EXTENSION = [
     'icons/16.png', 'icons/32.png', 'icons/48.png', 'icons/128.png'
 ]
 SOURCE = [
+    'CHROMEWEBSTORE.md', 'RIGHTS.md',
     '.gitattributes', '.gitignore', 'CHANGELOG.md', 'LICENSE', 'README.md', 'package.json',
-    'InboxLens.html', 'demo/demo.js', 'demo/index.html', 'demo/style.css',
+    'XytlxNoticeSift.html', 'demo/demo.js', 'demo/index.html', 'demo/style.css',
     'docs/INSTALL.txt', 'docs/TESTING.md', 'docs/demo.png', 'docs/extension.png',
     'tests/core.test.cjs', 'tests/browser.cjs', 'tests/demo.cjs', 'tests/extension.cjs',
     'tests/inbox.html', 'tests/release.py', 'tools/build.cjs', 'tools/icons.cjs', 'tools/package.py',
@@ -36,15 +37,15 @@ def pack(target, mapping):
 def build():
     subprocess.run(['node','tools/build.cjs','--check'], check=True, cwd=ROOT)
     version = json.loads((ROOT/'extension/manifest.json').read_text(encoding='utf8'))['version']
-    out = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT.parent / ('InboxLens-'+version)
+    out = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT.parent / ('XytlxNoticeSift-'+version)
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise FileExistsError('Choose an empty output folder')
     ext = {name:'extension/'+name for name in EXTENSION}
     ext.update({'LICENSE':'LICENSE', 'INSTALL.txt':'docs/INSTALL.txt'})
-    pack(out/'InboxLens-Extension.zip', ext)
-    pack(out/'InboxLens-Source.zip', {name:name for name in SOURCE})
-    (out/'InboxLens.html').write_bytes((ROOT/'InboxLens.html').read_bytes())
+    pack(out/'XytlxNoticeSift-Extension.zip', ext)
+    pack(out/'XytlxNoticeSift-Source.zip', {name:name for name in SOURCE})
+    (out/'XytlxNoticeSift.html').write_bytes((ROOT/'XytlxNoticeSift.html').read_bytes())
     sums = ''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name+'\n' for f in sorted(out.iterdir()))
     (out/'SHA256SUMS.txt').write_text(sums, encoding='utf8', newline='\n')
     print(sums)
