@@ -12,7 +12,7 @@ async function session(extension, run) {
   const args = ['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND'];
   if (extension) args.push('--disable-extensions-except='+extension,'--load-extension='+extension);
   const context = await chromium.launchPersistentContext(dir,{
-    headless:true, channel:process.env.XYTLXNOTICESIFT_BROWSER || 'msedge',
+    headless:true, channel:process.env.LXNOTICESIFT_BROWSER || 'msedge',
     args, offline:true, serviceWorkers:'block', locale:'zh-CN',
     viewport:{width:1280,height:860}
   });

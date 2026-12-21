@@ -1,19 +1,19 @@
-# XytlxNoticeSift · GitHub 消息智能筛选助手
+# LXNoticeSift · GitHub 消息智能筛选助手
 
-> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxNoticeSift/releases/latest)　原项目名为 InboxLens，0.1.1 起改用 XytlxNoticeSift。保留原有版权署名和历史版本以便追溯。
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXNoticeSift/releases/latest)　原项目名为 InboxLens，0.1.1 版名为 XytlxNoticeSift，自 0.1.2 起改用 LXNoticeSift。保留原有版权署名和历史版本以便追溯。
 
 
 在 GitHub 通知页快速找到仍开放或重新打开的事项。依靠页面已有图标判断，保留原有顺序和已读状态。独立开源项目，与 GitHub 无隶属关系。
 
-[离线试用](XytlxNoticeSift.html) · [解压安装](docs/INSTALL.txt) · [测试记录](docs/TESTING.md) · [更新记录](CHANGELOG.md) · [MIT](LICENSE)
+[离线试用](LXNoticeSift.html) · [解压安装](docs/INSTALL.txt) · [测试记录](docs/TESTING.md) · [更新记录](CHANGELOG.md) · [MIT](LICENSE)
 
 ## 选哪个文件
 
 | 文件 | 适合谁 | 第一步 |
 | --- | --- | --- |
-| XytlxNoticeSift.html | 想先试用 | 保存原文件，双击用 Edge 或 Chrome 打开，断网也能用 |
-| XytlxNoticeSift-Extension.zip | 希望在 GitHub 使用 | 解压到长期保留的文件夹，按下方步骤加载 |
-| XytlxNoticeSift-Source.zip | 想查看或改进代码 | 解压后查看 extension、demo 和 tests 目录 |
+| LXNoticeSift.html | 想先试用 | 保存原文件，双击用 Edge 或 Chrome 打开，断网也能用 |
+| LXNoticeSift-Extension.zip | 希望在 GitHub 使用 | 解压到长期保留的文件夹，按下方步骤加载 |
+| LXNoticeSift-Source.zip | 想查看或改进代码 | 解压后查看 extension、demo 和 tests 目录 |
 | SHA256SUMS.txt | 想检查文件完整性 | 对照三个文件的 SHA-256 值。校验一致仅说明内容与清单相符 |
 
 离线页用虚构数据演示。点 **专注模式**，第一页的 8 条会留下 4 条重点和 1 条未知。点 **模拟新通知** 看新增两条如何分流。点 **恢复全部** 后可见全部 10 条。展开任一示例，查看判断依据。刷新或点页尾 **重置示例** 可以从头试。
@@ -22,11 +22,11 @@
 
 ## 在电脑浏览器中安装
 
-1. 右键解压 **XytlxNoticeSift-Extension.zip**。找到能直接看到 `manifest.json` 的那一级文件夹，保留在原位置。请只加载可信文件。
+1. 右键解压 **LXNoticeSift-Extension.zip**。找到能直接看到 `manifest.json` 的那一级文件夹，保留在原位置。请只加载可信文件。
 2. 将 `edge://extensions/` 或 `chrome://extensions/` 输入对应浏览器的地址栏，按回车。开启“开发人员模式”或“开发者模式”。选择“加载解压缩的扩展”或“加载已解压的扩展程序”，选中上述文件夹。
-3. 在自己已登录的浏览器中打开或刷新 [GitHub 通知页](https://github.com/notifications)。列表上方应出现 XytlxNoticeSift 栏，无需另开弹窗。若页面没有变化，先确认扩展已启用、有权访问 github.com，再刷新。
+3. 在自己已登录的浏览器中打开或刷新 [GitHub 通知页](https://github.com/notifications)。列表上方应出现 LXNoticeSift 栏，无需另开弹窗。若页面没有变化，先确认扩展已启用、有权访问 github.com，再刷新。
 
-卸载时在扩展管理页移除 XytlxNoticeSift，刷新通知页。更新或回退时请保留旧版文件夹，移除当前版本后加载目标版本。参见 [Edge 官方说明](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) 和 [Chrome 官方说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)。
+卸载时在扩展管理页移除 LXNoticeSift，刷新通知页。更新或回退时请保留旧版文件夹，移除当前版本后加载目标版本。参见 [Edge 官方说明](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) 和 [Chrome 官方说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)。
 
 下图来自临时 Edge 加载扩展后的离线样例。上方是实际筛选栏，下方是虚构列表。
 

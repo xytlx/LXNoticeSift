@@ -1,3 +1,7 @@
+# v0.1.2 · 2026-12-22
+
+项目名由 XytlxNoticeSift 调整为 LXNoticeSift，保留历史许可与原始版权声明。
+
 # v0.1.1 · 2026-12-21
 
 原项目名为 InboxLens，0.1.1 起改用 XytlxNoticeSift。保留原有版权署名和历史版本以便追溯。补充[权利与来源说明](RIGHTS.md)，复核发布附件中的许可声明。

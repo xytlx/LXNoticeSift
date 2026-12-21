@@ -13,6 +13,6 @@ const output = read('demo/index.html').replace('</body>',()=>'<!--\n'+read('LICE
   assert.ok(Object.hasOwn(parts,name),'Unknown placeholder '+name);
   return parts[name];
 });
-if (process.argv.includes('--check')) assert.equal(read('XytlxNoticeSift.html')===output,true,'Run node tools/build.cjs');
-else fs.writeFileSync(path.join(root,'XytlxNoticeSift.html'),output);
-console.log('XytlxNoticeSift',version,Buffer.byteLength(output),'bytes');
+if (process.argv.includes('--check')) assert.equal(read('LXNoticeSift.html')===output,true,'Run node tools/build.cjs');
+else fs.writeFileSync(path.join(root,'LXNoticeSift.html'),output);
+console.log('LXNoticeSift',version,Buffer.byteLength(output),'bytes');

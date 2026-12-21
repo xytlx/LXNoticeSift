@@ -92,8 +92,8 @@ const InboxFilters = (() => {
         if (InboxRules.priority(state)) counts.focus++;
         const show = InboxRules.show(state,mode,include);
         const mark = !show ? 'hidden' : mode === 'focus' && InboxRules.priority(state) ? 'priority' : '';
-        if (!mark) row.removeAttribute('data-xytlxnoticesift-row');
-        else if (row.dataset.xytlxnoticesiftRow !== mark) row.dataset.xytlxnoticesiftRow = mark;
+        if (!mark) row.removeAttribute('data-lxnoticesift-row');
+        else if (row.dataset.lxnoticesiftRow !== mark) row.dataset.lxnoticesiftRow = mark;
         if (show) shown++;
       }
       for (const [key,{button,count}] of choices) {

@@ -75,8 +75,8 @@ label:has(:disabled), input:disabled { cursor:default }
 #reset:hover:enabled { background:#ccece4 }
 ul { list-style:none; padding:0 }
 li,.pages,#empty { border-top:1px solid var(--line) }
-[data-xytlxnoticesift-row=hidden] { display:none }
-[data-xytlxnoticesift-row=priority] { box-shadow:inset 4px 0 #10a589; background:#f6fdfb }
+[data-lxnoticesift-row=hidden] { display:none }
+[data-lxnoticesift-row=priority] { box-shadow:inset 4px 0 #10a589; background:#f6fdfb }
 summary { display:grid; align-items:center; grid-template-columns:42px minmax(0,1fr) 6.3rem 5.5rem 1.05rem;
   gap:.93rem; padding:15px 24px; min-height:82px; list-style:none; transition:background-color .16s }
 summary::-webkit-details-marker { display:none }

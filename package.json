@@ -1,6 +1,6 @@
 {
-  "name": "xytlxnoticesift",
-  "version": "0.1.1",
+  "name": "lxnoticesift",
+  "version": "0.1.2",
   "private": true,
   "license": "MIT",
   "description": "Read-only local filters for the visible state of GitHub notifications",

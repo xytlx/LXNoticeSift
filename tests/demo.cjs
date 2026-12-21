@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 session(null, async page=>{
-  const file = path.resolve(process.argv[2] || 'XytlxNoticeSift.html');
+  const file = path.resolve(process.argv[2] || 'LXNoticeSift.html');
   if (fs.existsSync(file)) await page.goto(pathToFileURL(file).href);
   const button = label => page.getByRole('button',{name:new RegExp('^'+label)});
   const click = label => button(label).click();

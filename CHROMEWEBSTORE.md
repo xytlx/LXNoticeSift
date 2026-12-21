@@ -1,6 +1,6 @@
-# XytlxNoticeSift · 扩展说明
+# LXNoticeSift · 扩展说明
 
-v0.1.1 仅在 [GitHub Releases](https://github.com/xytlx/XytlxNoticeSift/releases) 免费发布。解压后通过开发者模式加载。没有浏览器商店上架或付费注册计划。
+v0.1.2 仅在 [GitHub Releases](https://github.com/xytlx/LXNoticeSift/releases) 免费发布。解压后通过开发者模式加载。没有浏览器商店上架或付费注册计划。
 
 ## 权限与数据处理
 
