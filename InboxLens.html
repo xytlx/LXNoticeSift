@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>InboxLens · GitHub 通知筛选 | 离线试用</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACP0lEQVR4AcSXMU4DMRBFva7CNSi4BbBISDScA6gpAAkkQAIJKKiBc9AgISXALSi4BqlY5jk70eB4vYuUbKL9GnvGnv9nPE28i36Dk4NycLR3PjjeHwqqOWFIzogqbP8ICIeqauiK4kKipWBeX0nOUIwUZ5NOBQTyCbGNz38tHIGrzhwEBIcEat/ijXAFTmEKAmiPrPv9ECHz5lVJv+w128/Pppfqy3rbvymK0jvnlidAuBHgcr/T7V33ffPQio3VtVyaxlirgK6J1xctYOXkwDVh5+nefXx9OrrVVbC2JNsBEnLwXZJjY0DG87zsHTpwJs+Fxad34zvxPisAAi6kBEAAGXHAGcAaIEbvs29CJwHXr88z9yHACSlPwzMA1viIWYHsU2gUQIVc0GSsFbYySNWv1vrsWY1b2yhAL6YE6MSnYpo8F9Mz2FYBqfYz8VzuAhXbdDYpQNvPJSbawsa0S5yLobE2sUkBcTK7Z/hsValBs762p8gKuJLpZ6oVmgwRKopK6RCkgDU+G9d1ymYFxBeYbkThR4yu2UMKWAPiWERhm/AvASRhKOkIYuwaMfiAxjkPciKyAmg1LW0DJIihasAeIAZLZwDrGEkBbZMbJ7FDaWOIoTP4ms4kBXCRNnYF1UOSAjHyYFNxBIxSgZ58I++qankChNs77996qnaGZnz3dOnHNw8j6QJ/xWYOLNRRVYGTGXAo6VWEkAdOqTAIENufCEMO71QAG1SNbx+LuhtzGU7yCibPXBRbcMh++v0CAAD//3KVDNsAAAAGSURBVAMAGVhTolCSwCAAAAAASUVORK5CYII=">
+<style>* { box-sizing:border-box }
+:root {
+  color-scheme:light;
+  --bg:#f4f7f8; --panel:#fff; --ink:#152933; --muted:#546773; --edge:#dbe4e7;
+  --line:#e7edef; --accent:#087767; --deep:#065f54; --mint:#e3f5f0; --hover:#f5f9f9;
+  --open:#087353; --reopened:#945607; --closed:#b13e4d; --merged:#7049b3; --unknown:#566777;
+  font:100%/1.55 "Segoe UI",Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums;
+}
+body,h1,h2,p,ul { margin:0 }
+body { min-height:100vh; overflow-wrap:anywhere }
+svg { width:1.18rem; height:1.18rem; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+button,input,summary,label { font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.48rem; color:var(--muted);
+  min-height:44px; padding:.5rem .8rem; border-radius:9px; border:1px solid transparent;
+  background:none; font-size:.91rem; font-weight:550; transition:color .16s,background-color .16s,border-color .16s
+}
+button:hover:enabled { background:var(--hover); color:var(--deep) }
+button:disabled { opacity:.61; cursor:default }
+button:active:enabled { background:var(--mint) }
+:focus-visible { outline:3px solid #1374c7; outline-offset:2px }
+.solid { padding-inline:1.05rem; background:var(--accent); color:white }
+.solid:hover:enabled { background:var(--deep); color:white }
+.outline { color:var(--ink); background:var(--panel); border-color:#cbd8dc; padding-inline:1rem }
+.outline:hover:enabled { border-color:var(--accent); background:var(--mint) }
+.wrap { max-width:1136px; width:calc(100% - 80px); margin-inline:auto }
+header { background:var(--panel); border-bottom:1px solid var(--edge) }
+.bar,.heading,.title,.wordmark,.safe,.tools,.actions,.pages,footer,.help-top,.chip,.meta { display:flex; align-items:center; flex-wrap:wrap }
+.bar { gap:1.28rem; min-height:76px; padding-block:12px }
+.wordmark { gap:.64rem; letter-spacing:-.04em; font-size:1.45rem; font-weight:740; font-family:"Segoe UI",system-ui,sans-serif }
+#logo,.avatar { display:grid; place-items:center; border-radius:11px }
+#logo { background:var(--accent); color:white; width:2.4rem; height:2.4rem }
+#logo svg { width:1.8rem; height:1.8rem; stroke-width:2.1 }
+.product { padding-left:1.25rem; color:var(--muted); font-size:.94rem; border-left:1px solid var(--edge) }
+.safe { margin-left:auto; gap:.38rem; font-size:.875rem; color:var(--muted) }
+.safe svg { color:var(--accent); width:1.05rem }
+.heading { margin:2rem 0 1.5rem; justify-content:space-between; gap:1rem }
+.title { gap:.84rem }
+h1 { font-size:1.9rem; line-height:1.35; letter-spacing:.015em; font-weight:710 }
+h2 { font-size:1.08rem; font-weight:660; line-height:1.5 }
+.offline { font-size:.8rem; font-weight:600; color:var(--deep); background:#dcf3eb; border:1px solid #c4e7da; padding:.14rem .58rem; border-radius:6px }
+.heading p { font-size:.94rem; color:var(--muted); margin-top:.46rem }
+.layout { display:grid; grid-template-columns:252px minmax(0,1fr); align-items:start; gap:24px }
+.card { background:var(--panel); border:1px solid var(--edge); border-radius:16px; box-shadow:0 2px 4px #142b3504 }
+nav { padding:14px }
+#modes { display:grid; gap:4px; grid-template-columns:minmax(0,1fr) }
+#modes button { min-height:46px; font-size:.96rem; gap:.74rem; padding:9px 13px; font-weight:500; color:#30424c; justify-content:flex-start }
+#modes button span { margin-left:auto; color:var(--muted); font-size:.84rem; font-weight:600; min-width:1.6rem; background:var(--bg); border-radius:6px; padding:.08rem .32rem }
+#modes button[aria-pressed=true] { background:var(--accent); color:white; font-weight:640 }
+#modes button[aria-pressed=true] span { color:white; background:#ffffff28 }
+#modes button[aria-pressed=true] svg { color:white }
+[data-mode=focus] svg { color:var(--accent) }
+[data-mode=open] svg,.open { color:var(--open) }
+[data-mode=reopened] svg,.reopened { color:var(--reopened) }
+[data-mode=merged] svg,.merged { color:var(--merged) }
+[data-mode=closed] svg,.closed { color:var(--closed) }
+[data-mode=unknown] svg,.unknown { color:var(--unknown) }
+#modes::before { content:"通知状态"; font-size:.79rem; font-weight:580; color:var(--muted); margin:8px 6px 2px; padding:16px 7px 3px; border-top:1px solid var(--line); grid-row:3 }
+nav label { display:flex; align-items:center; min-height:48px; gap:.68rem; padding:15px 8px 1px; border-top:1px solid var(--line); margin:12px 6px 3px; font-size:.89rem; color:var(--muted) }
+input { width:1.06rem; height:1.06rem; accent-color:var(--accent); margin:0 }
+label:has(:disabled), input:disabled { cursor:default }
+.tip { background:#e3f3ef; border:1px solid #d0e9e3; border-radius:16px; margin-top:18px; padding:1.1rem 1.25rem 0; color:#154c46; overflow:hidden }
+.tip h2 { font-size:1rem }
+.tip p { font-size:.88rem; line-height:1.75; margin-top:.4rem; color:#36605d }
+.plane { display:block; margin:0 -1.25rem; width:calc(100% + 2.5rem); height:auto }
+.tools,.help-top,footer { justify-content:space-between; gap:.6rem }
+.tools { padding:16px 20px 15px 24px; min-height:82px }
+#status { color:var(--muted); margin-top:.16rem; font-size:.84rem }
+.actions { gap:4px }
+.actions button { font-size:.88rem; padding-inline:.64rem }
+#reset { color:var(--deep) }
+#reset:enabled { background:var(--mint) }
+#reset:hover:enabled { background:#ccece4 }
+ul { list-style:none; padding:0 }
+li,.pages,#empty { border-top:1px solid var(--line) }
+[data-inboxlens-row=hidden] { display:none }
+[data-inboxlens-row=priority] { box-shadow:inset 4px 0 #10a589; background:#f6fdfb }
+summary { display:grid; align-items:center; grid-template-columns:42px minmax(0,1fr) 6.3rem 5.5rem 1.05rem;
+  gap:.93rem; padding:15px 24px; min-height:82px; list-style:none; transition:background-color .16s }
+summary::-webkit-details-marker { display:none }
+summary:hover,details[open] { background:#567f8d0b }
+summary:focus-visible { outline-offset:-4px }
+.avatar { width:42px; height:42px }
+.avatar svg { width:29px; height:29px; stroke-width:2.1 }
+.orbit { background:#e9edff; color:#485cca }
+.layers { background:#f0e9fc; color:#8655be }
+.summit { background:#ffeddd; color:#b55b23 }
+.seed { background:#daf4ec; color:#117a68 }
+.body strong { display:block; font-size:1rem; font-weight:600; line-height:1.45 }
+.meta { color:var(--muted); gap:2px .63rem; font-size:.835rem; margin-top:.25rem }
+.meta span+span::before { content:""; display:inline-block; width:3px; height:3px; background:#8a9ca7; margin:0 .63rem .23rem 0; border-radius:50% }
+.chip { justify-self:start; gap:.34rem; padding:.19rem .55rem; border-radius:7px; font-size:.81rem; font-weight:590 }
+.chip svg { width:1rem; height:1rem; stroke-width:2.2 }
+.open { background:#dff6ed }
+.merged { background:#f2ecff }
+.reopened { background:#fff2d8 }
+.closed { background:#ffebee }
+.unknown { background:#eef1f5 }
+.time { text-align:right; color:var(--muted); font-size:.84rem }
+summary>svg { width:1.05rem; color:#748793; transition:transform .16s }
+details[open] summary>svg { transform:rotate(180deg) }
+details p { padding:0 24px 18px 81px; font-size:.94rem; color:var(--muted) }
+#empty { padding:3rem 2rem; text-align:center; color:var(--muted) }
+.pages { gap:4px; padding:8px 16px 8px 24px; font-size:.86rem; color:var(--muted) }
+.pages span { margin-right:auto }
+.pages button { padding-inline:.6rem; font-size:inherit }
+#prev svg { transform:rotate(90deg) }
+#next svg { transform:rotate(-90deg) }
+footer { padding:1rem 0 1.4rem; font-size:.82rem; color:var(--muted) }
+footer button { font-size:.86rem }
+dialog { max-width:min(632px,calc(100% - 24px)); width:100%; max-height:92dvh; padding:1.25rem 1.7rem; border:none; border-radius:16px; color:var(--ink) }
+dialog::backdrop { background:#0c253770 }
+dialog h2 { font-size:1.3rem }
+dialog p,dialog li { font-size:.93rem; color:var(--muted); line-height:1.7 }
+dialog ol { padding-left:1.5rem }
+dialog li { border:none; padding:.28rem 0 .28rem .2rem }
+dialog b { display:block; color:var(--ink) }
+li::marker { color:var(--accent); font-weight:bold }
+code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
+.addresses { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1rem; justify-content:start; margin-top:.45rem }
+.note { background:var(--mint); padding:.8rem 1rem; font-size:.86rem; border-radius:9px; color:#285b53 }
+#back { display:flex; margin:1rem 0 0 auto }
+@media (max-width:1050px) {
+  .wrap { width:calc(100% - 48px) }
+  .layout { grid-template-columns:216px minmax(0,1fr); gap:16px }
+  summary { padding:14px 16px; gap:.7rem; grid-template-columns:42px minmax(0,1fr) 6.3rem 4.9rem 1.05rem }
+  .tools { padding-inline:16px }
+}
+@media (max-width:900px) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+  .tip { display:none }
+  #modes { grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:6px }
+  #modes::before { display:none }
+  #modes button { background:var(--hover); padding:8px 10px; gap:.4rem }
+  nav label { padding:10px 4px 0; margin:8px 0 0 }
+  nav { padding:12px }
+  .heading { margin-block:1.3rem }
+}
+@media (max-width:680px) {
+  .wrap { width:calc(100% - 28px) }
+  .safe,.product { display:none }
+  .bar { justify-content:space-between; gap:.5rem; min-height:66px }
+  .wordmark { font-size:1.25rem; gap:.44rem }
+  #logo { width:2.1rem; height:2.1rem }
+  h1 { font-size:1.55rem }
+  .heading { gap:.7rem; margin-block:1.1rem }
+  .heading p { font-size:.89rem }
+  button { padding-inline:.62rem }
+  .solid,.outline { padding:.5rem .8rem }
+  .tools { padding:12px 14px; gap:4px }
+  .actions button { padding-inline:.38rem }
+  .layout { gap:12px }
+  #modes { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)) }
+  #modes button { font-size:.89rem; gap:.3rem; min-height:44px }
+  nav label { font-size:.87rem; padding-top:5px }
+  summary { grid-template-columns:34px minmax(0,1fr) 1.1rem; padding:14px; gap:.45rem .65rem }
+  .avatar { align-self:start; width:34px; height:34px; border-radius:9px }
+  .avatar svg { width:25px; height:25px }
+  .body strong { font-size:.97rem }
+  .chip { grid-column:2; grid-row:2; max-width:60%; padding:.13rem .42rem }
+  .time { grid-column:2; grid-row:2; width:40%; justify-self:end; font-size:.78rem }
+  summary>svg { grid-column:3; grid-row:1 }
+  details p { padding:0 14px 16px }
+  .pages { padding-inline:12px }
+  dialog { padding:1rem }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5z M8.5 12l2.5 2.5 5-5"/></symbol>
+    <symbol id="puzzle" viewBox="0 0 24 24"><path d="M4 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v4h-5a3 3 0 1 0-6 0H4z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="m21 4-.5 6-6-.5 M20 10a8 8 0 0 0-15-2 M3 20l.5-6 6 .5 M4 14a8 8 0 0 0 15 2"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9"/><path d="M9 13C-8 31 17 21 23 17S32 7 23 10"/><circle cx="21" cy="9" r="2.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="summit" viewBox="0 0 32 32"><path d="M3 24 13 6l6 11 4-7 7 14H3 M9 14l4 2 3-3 M15 24l4-7"/></symbol>
+    <symbol id="layers" viewBox="0 0 32 32"><path d="M4 11 16 5l12 6-12 6z M5 16l11 6 11-6 M5 21l11 6 11-6"/></symbol>
+    <symbol id="seed" viewBox="0 0 32 32"><path d="M7 24Q0 7 26 5q1 24-19 19ZM6 27l14-15 M14 19l-.5-5M12 21l7-.5"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="wordmark"><span id="logo"></span>InboxLens</div>
+    <span class="product">GitHub 通知筛选</span>
+    <span class="safe"><svg aria-hidden="true"><use href="#shield"/></svg>本地只读</span>
+    <button id="install" class="solid"><svg aria-hidden="true"><use href="#puzzle"/></svg>安装扩展</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <div class="title"><h1>通知收件箱</h1><span class="offline">离线试用</span></div>
+      <p>这里是虚构的 GitHub 通知。试试专注模式，筛选不会改变已读状态。</p>
+    </div>
+    <button id="append" class="outline"><svg aria-hidden="true"><use href="#plus"/></svg>模拟新通知</button>
+  </div>
+  <noscript>请允许浏览器运行本地 JavaScript，再刷新此文件。</noscript>
+  <div class="layout">
+    <aside>
+      <nav class="card" aria-label="通知筛选">
+        <div id="modes"></div>
+        <label><input type="checkbox" id="keep" checked>同时保留未知</label>
+      </nav>
+      <section class="tip">
+        <h2 id="tip-title">先看哪些通知？</h2>
+        <p id="tip-text"></p>
+        <svg class="plane" viewBox="0 0 250 80" aria-hidden="true">
+          <path stroke="#72b5a8" stroke-width="1.5" stroke-dasharray="4 5" d="M-6 40Q55 80 99 53C132 32 95 13 88 32S120 72 173 32"/>
+          <g stroke="#11796b" stroke-width="2" transform="translate(177 4) rotate(5 28 25)">
+            <path fill="#fff" d="m0 27 57-24-19 49-16-13-10 7 1-14z"/>
+            <path fill="#89d5c0" d="M13 32 57 3 22 39 12 46z"/><path d="m12 46 5-11 5 4"/>
+          </g>
+          <path stroke="#0f8a76" d="M159 17h10m-5-5v10m51 36h7m-3.5-3.5v7"/>
+        </svg>
+      </section>
+    </aside>
+    <section class="card inbox" aria-label="示例通知">
+      <div class="tools">
+        <div>
+          <h2 id="current">全部通知</h2>
+          <p role="status" id="status"></p>
+        </div>
+        <div class="actions">
+          <button id="undo">撤销</button>
+          <button id="reset"><svg aria-hidden="true"><use href="#refresh"/></svg>恢复全部</button>
+        </div>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty" hidden>这页没有匹配的通知。点“恢复全部”或切换示例页。</p>
+      <div class="pages">
+        <span>第 <strong id="number">1</strong> / 2 页</span>
+        <button id="prev"><svg aria-hidden="true"><use href="#down"/></svg>上一页</button>
+        <button id="next">下一页<svg aria-hidden="true"><use href="#down"/></svg></button>
+      </div>
+    </section>
+  </div>
+  <footer><span>InboxLens &nbsp; v0.1.0 &nbsp; · &nbsp; MIT</span><button id="restart">重置示例</button></footer>
+</main>
+<dialog aria-labelledby="help-title">
+  <div class="help-top">
+    <h2 id="help-title">安装 InboxLens 扩展</h2>
+    <button id="close" aria-label="关闭说明" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <p>离线试用无需安装。在自己的 GitHub 通知页使用时，请在电脑上完成以下操作。</p>
+  <ol>
+    <li><b>解压扩展包</b>找到同一版本的 <code>InboxLens-Extension.zip</code>，右键选择“全部解压缩”。保留解压后的文件夹。</li>
+    <li><b>打开扩展管理页</b>在浏览器地址栏输入下方对应地址并回车，打开“开发人员模式”或“开发者模式”。
+      <div class="addresses"><span>Edge</span><code>edge://extensions/</code><span>Chrome</span><code>chrome://extensions/</code></div></li>
+    <li><b>选择解压后的文件夹</b>点击“加载解压缩的扩展”或“加载已解压的扩展程序”，选中能直接看到 <code>manifest.json</code> 的文件夹。</li>
+    <li><b>打开或刷新通知页</b>在已登录的浏览器中前往 <code>github.com/notifications</code>。看到列表上方的 InboxLens 筛选栏就可以用了。</li>
+  </ol>
+  <p class="note">仅从可信来源加载。为支持站内切页，扩展可在 github.com 运行，只在通知页识别已加载的图标。移除时在扩展管理页点“删除”，再刷新通知页。</p>
+  <button id="back" class="solid">返回试用</button>
+</dialog>
+<script>'use strict';
+
+// Shared by the isolated extension world and the self-contained demo.
+const InboxRules = (() => {
+  const signals = new Map([
+    ['octicon-issue-opened', 'open'],
+    ['octicon-git-pull-request', 'open'],
+    ['octicon-issue-reopened', 'reopened'],
+    ['octicon-git-merge', 'merged'],
+    ['octicon-issue-closed', 'closed'],
+    ['octicon-git-pull-request-closed', 'closed'],
+    ['octicon-skip', 'closed'],
+    ['octicon-git-pull-request-draft', 'unknown']
+  ]);
+  const statuses = ['open', 'reopened', 'merged', 'closed', 'unknown'];
+  const priority = status => status === 'open' || status === 'reopened';
+
+  function classify(tokens) {
+    const found = new Set();
+    for (const token of tokens) if (signals.has(token)) found.add(signals.get(token));
+    return found.size === 1 ? [...found][0] : 'unknown';
+  }
+
+  function show(status, mode, keep = true) {
+    if (status === 'unknown' && keep) return true;
+    if (mode === 'focus') return priority(status);
+    return !statuses.includes(mode) || mode === status;
+  }
+
+  const inbox = path => /^\/notifications(?:\/(?:saved|done|beta|filters\/\d+))?\/?$/.test(path);
+  return { classify, show, priority, statuses, inbox };
+})();
+if (typeof module !== 'undefined') module.exports = InboxRules;
+</script>
+<script>'use strict';
+
+const InboxFilters = (() => {
+  const names = {
+    all:'全部', focus:'专注模式', open:'开放', reopened:'重新打开',
+    merged:'已合并', closed:'已关闭', unknown:'未知'
+  };
+  const paths = {
+    all:'M3 13 6 5h12l3 8v6H3z M3 13h5l1.5 2h5l1.5-2h5',
+    focus:'M3 9V5a2 2 0 0 1 2-2h4 M15 3h4a2 2 0 0 1 2 2v4 M21 15v4a2 2 0 0 1-2 2h-4 M9 21H5a2 2 0 0 1-2-2v-4 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+    open:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M13.3 12a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 0 1 2.6 0',
+    reopened:'M4 10a8 8 0 1 1 .7 7 M3 5v6h6 M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
+    merged:'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0 M8 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0 M21 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0 M5.5 8v8 M6 8q2 8 10 8',
+    closed:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M8 12l3 3 5-6',
+    unknown:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9.5 9.5a2.6 2.6 0 1 1 4 2.2Q12 12.5 12 14 M12 17h.01',
+    undo:'M4 4v7h7 M5 10a8 8 0 1 1 1 8',
+    logo:'M3 14l3-9h8 M3 14v5h10 M3 14h5l1.4 1.8H11 M20 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0 M19 15l3 4'
+  };
+
+  function icon(name) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns,'svg');
+    const path = document.createElementNS(ns,'path');
+    for (const [key,value] of Object.entries({
+      viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', width:18, height:18,
+      'aria-hidden':'true', 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'
+    })) svg.setAttribute(key,value);
+    path.setAttribute('d',paths[name]);
+    svg.append(path);
+    return svg;
+  }
+
+  // Only the visible icon in the notification's own link counts. Avoid reading
+  // link destinations, row text, avatar metadata, or action controls.
+  function visible(el) {
+    return el.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) &&
+      el.getClientRects().length > 0;
+  }
+  function identify(row) {
+    const tokens = [];
+    for (const svg of row.querySelectorAll('.notification-list-item-link svg')) {
+      if (svg.closest('button, form, [role="menu"], [role="button"]')?.closest('.notifications-list-item')) continue;
+      if (visible(svg) && svg.getBoundingClientRect().width && svg.getBoundingClientRect().height)
+        tokens.push(...svg.classList);
+    }
+    return InboxRules.classify(tokens);
+  }
+
+  // No page data goes into history. Each action only records the previous view.
+  function create({modes, keep, undo, reset, status}, refresh) {
+    const initial = {mode:'all', keep:true};
+    const history = [];
+    let view = initial;
+    const choices = new Map();
+
+    function select(next) {
+      if (next.mode === view.mode && next.keep === view.keep) return;
+      history.push(view);
+      if (history.length > 30) history.shift();
+      view = next;
+      refresh();
+    }
+    for (const [mode,name] of Object.entries(names)) {
+      const button = document.createElement('button');
+      const count = document.createElement('span');
+      button.type = 'button';
+      button.dataset.mode = mode;
+      button.append(icon(mode),name,count);
+      button.addEventListener('click',()=>select(mode === 'all' ? initial : {...view,mode}));
+      modes.append(button);
+      choices.set(mode,{button,count});
+    }
+    keep.addEventListener('change',()=>select({...view,keep:keep.checked}));
+    undo.addEventListener('click',()=>{
+      view = history.pop() || initial;
+      refresh();
+    });
+    reset.addEventListener('click',()=>select(initial));
+
+    function clear() {
+      view = initial;
+      history.length = 0;
+    }
+
+    function update(entries, warning = '') {
+      if (warning) clear();
+      const {mode, keep:include} = view;
+      let shown = 0;
+      const counts = {all:entries.length, focus:0, open:0, reopened:0, merged:0, closed:0, unknown:0};
+      for (const [row, state] of entries) {
+        counts[state]++;
+        if (InboxRules.priority(state)) counts.focus++;
+        const show = InboxRules.show(state,mode,include);
+        const mark = !show ? 'hidden' : mode === 'focus' && InboxRules.priority(state) ? 'priority' : '';
+        if (!mark) row.removeAttribute('data-inboxlens-row');
+        else if (row.dataset.inboxlensRow !== mark) row.dataset.inboxlensRow = mark;
+        if (show) shown++;
+      }
+      for (const [key,{button,count}] of choices) {
+        button.setAttribute('aria-pressed',String(key === mode));
+        count.textContent = String(counts[key]);
+        button.disabled = !!warning;
+      }
+      undo.disabled = !history.length;
+      reset.disabled = mode === 'all' && include;
+      keep.checked = include;
+      keep.disabled = !!warning || mode === 'all' || mode === 'unknown';
+      const extra = include && !keep.disabled ? counts.unknown : 0;
+      let message = '本页 ' + entries.length + ' 条，显示 ' + shown + ' 条';
+      if (extra) message += '（含未知 ' + extra + ' 条）';
+      if (!shown) message += '。点“恢复全部”查看其他通知。';
+      if (warning) message = warning;
+      if (status.textContent !== message) status.textContent = message;
+      return {mode, counts, shown, extra};
+    }
+    return {update, clear};
+  }
+  return {create, visible, identify, names, icon};
+})();
+</script>
+<script>'use strict';
+const get = id => document.getElementById(id);
+const repos = {
+  orbit: 'orbit-lab / skyline', summit: 'northpeak / atlas',
+  layers: 'studio-kit / prism', seed: 'leaflet-lab / grove'
+};
+const examples = [
+  ['a','orbit',284,'修复深色模式下的图标对比度','请求你审查','3 分钟前','git-pull-request'],
+  ['b','layers',128,'为搜索框添加键盘快捷键','你参与了讨论','12 分钟前','git-merge'],
+  ['c','summit',96,'离线地图在缩放后出现空白','提到了你','26 分钟前','issue-reopened'],
+  ['d','seed',52,'讨论下一版的文档目录','你订阅了更新','43 分钟前','comment-discussion'],
+  ['e','orbit',271,'导出报告时文件名缺少日期','你创建的问题','1 小时前','issue-closed'],
+  ['f','layers',132,'补充表格组件的无障碍说明','分配给你','2 小时前','issue-opened'],
+  ['g','seed',47,'更新中文快速入门示例','你参与了讨论','3 小时前','git-merge'],
+  ['h','summit',101,'增加地图比例尺的单位切换','请求你审查','5 小时前','git-pull-request']
+];
+const incoming = [
+  ['i','seed',54,'增加新手引导的跳过选项','提到了你','刚刚','issue-opened'],
+  ['j','orbit',281,'修正移动端按钮间距','你参与了讨论','刚刚','git-merge']
+];
+const older = [
+  ['k','layers',101,'移动端网格在横屏时错位','分配给你','昨天','issue-opened'],
+  ['l','orbit',219,'移除旧版数据导出入口','你参与了讨论','昨天','git-pull-request-closed'],
+  ['m','summit',88,'收藏夹排序无法保存','提到了你','昨天','issue-reopened']
+];
+const reasons = {
+  open:'图标表示问题或拉取请求仍然开放。专注模式会突出这一行。',
+  reopened:'图标明确表示重新打开。若页面只显示普通开放图标，就按开放处理。',
+  merged:'拉取请求显示了合并图标。专注模式会暂时隐藏这一行。',
+  closed:'问题或拉取请求显示了关闭图标。专注模式会暂时隐藏这一行。',
+  unknown:'本条为讨论，图标没有给出可判定的状态。筛选时默认保留，以免漏看。'
+};
+
+function add(parent,tag,text,cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function symbol(id) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = document.createElementNS(ns,'svg');
+  el.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(ns,'use');
+  use.setAttribute('href','#'+id);
+  el.append(use);
+  return el;
+}
+function makeExample([id,repo,no,title,reason,time,token]) {
+  const row = add(get('list'),'li','','notifications-list-item');
+  row.id = id;
+  const details = add(row,'details');
+  const summary = add(details,'summary','','notification-list-item-link');
+  add(summary,'span','', 'avatar '+repo).append(symbol(repo));
+  const body = add(summary,'span','','body');
+  add(body,'strong',title);
+  const meta = add(body,'span','','meta');
+  add(meta,'span',repos[repo]+' #'+no);
+  add(meta,'span',reason);
+  const state = InboxRules.classify(['octicon-'+token]);
+  const chip = add(summary,'span',InboxFilters.names[state],'chip '+state);
+  const svg = InboxFilters.icon(state);
+  svg.classList.add('octicon','octicon-'+token);
+  chip.prepend(svg);
+  add(summary,'span',time,'time');
+  summary.append(symbol('down'));
+  add(details,'p',reasons[state]);
+  return [row,InboxFilters.identify(row)];
+}
+
+let page = 1, added = false, entries = [];
+get('logo').append(InboxFilters.icon('logo'));
+get('undo').prepend(InboxFilters.icon('undo'));
+const filters = InboxFilters.create({
+  modes:get('modes'), keep:get('keep'), undo:get('undo'), reset:get('reset'), status:get('status')
+},refresh);
+
+function refresh() {
+  const {mode,shown,counts} = filters.update(entries);
+  get('current').textContent = mode==='all' ? '全部通知' : InboxFilters.names[mode];
+  get('empty').hidden = shown>0;
+  get('tip-title').textContent = mode==='all' ? '先看哪些通知？' : '为什么看到这些？';
+  get('tip-text').textContent = mode==='all'
+    ? '点“专注模式”突出 '+counts.focus+' 条开放或重新打开的通知。展开任一示例，查看判断依据。'
+    : mode==='unknown' ? '图标无法确定状态时归为未知。没有证据时不会根据标题猜测。'
+    : (mode==='focus' ? '绿色竖线标出开放和重新打开的通知。' : '已按图标筛出“'+InboxFilters.names[mode]+'”。')+
+       (get('keep').checked ? '未知项默认保留，取消勾选可暂时隐藏。' : '已隐藏未知项，重新勾选可保留。');
+}
+function load(number) {
+  page = number;
+  filters.clear();
+  get('list').replaceChildren();
+  entries = (page===1 ? (added ? [...incoming,...examples] : examples) : older).map(makeExample);
+  get('number').textContent = page;
+  get('prev').disabled = page===1;
+  get('next').disabled = page===2;
+  get('append').disabled = added || page===2;
+  refresh();
+}
+
+get('append').addEventListener('click',()=>{
+  const newRows = incoming.map(makeExample);
+  get('list').prepend(...newRows.map(([row])=>row));
+  entries.unshift(...newRows);
+  added = true;
+  get('append').disabled = true;
+  refresh();
+  get('status').textContent += ' · 新增 2 条，已按当前条件筛选';
+});
+get('restart').addEventListener('click',()=>{ added = false; load(1); });
+get('next').addEventListener('click',()=>load(2));
+get('prev').addEventListener('click',()=>load(1));
+const dialog = document.querySelector('dialog');
+get('install').addEventListener('click',()=>dialog.showModal());
+for (const id of ['close','back']) get(id).addEventListener('click',()=>dialog.close());
+load(1);
+</script>
+</body>
+</html>

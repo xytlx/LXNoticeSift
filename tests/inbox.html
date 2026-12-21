@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-color-mode="light"><meta charset="utf-8">
+<title>Notifications · Synthetic fixture</title>
+<style>
+body { font:15px system-ui; color:#24292f; margin: 24px auto; max-width:980px }
+main {padding: 0 16px}
+ul {list-style:none; padding:0; border:1px solid #ddd; border-radius:8px}
+li {display:flex; padding:13px; align-items:center; gap:14px; border-bottom:1px solid #eee}
+a {color:inherit;text-decoration:none;flex:auto} svg { width:16px;height:16px;vertical-align:middle }
+</style>
+<main>
+<h1>Notifications</h1>
+<div class="Box js-notifications-list">
+  <div class="Box-header"><input type="checkbox" class="js-notifications-mark-all-prompt" aria-label="Select all"> All notifications</div>
+  <section class="js-notifications-group">
+    <ul class="notifications-list"></ul>
+  </section>
+</div>
+</main>
+<script>
+const list = document.querySelector('ul');
+const makeRow = (id, icon, title) => {
+  const li = document.createElement('li');
+  li.className = 'Box-row notifications-list-item notification-unread';
+  li.id = id;
+  li.innerHTML = `<input class="js-notification-bulk-action-check-item" aria-label="Select" type="checkbox">
+    <a class="notification-list-item-link" href="/example/demo/issues/4">
+      <span><svg aria-hidden="true" class="octicon octicon-${icon}"><circle cx="8" cy="8" r="6"/></svg></span>
+      <span id="notification_${id}">example/demo #4 · ${title}</span>
+      <svg class="octicon octicon-bookmark"></svg>
+    </a>
+    <form method="post" action="/forbidden"><button type="submit" title="Done">Done</button></form>`;
+  return li;
+};
+list.append(
+  makeRow('a','issue-opened','Fix login'),
+  makeRow('b','git-merge','Refactor'),
+  makeRow('c','issue-closed','Closed'),
+  makeRow('d','issue-reopened','Reopened'),
+  makeRow('e','discussion','Merged and Closed'),
+  makeRow('f','git-pull-request-closed','Open'),
+  makeRow('g','git-pull-request','Review'),
+  makeRow('h','git-pull-request-draft','Draft'),
+  makeRow('i','issue-closed','Conflicting icons'),
+  makeRow('j','git-merge','Hidden icon')
+);
+document.querySelector('#i a').insertAdjacentHTML('beforeend','<svg class="octicon octicon-issue-opened"></svg>');
+document.querySelector('#j span').style.display='none';
+document.querySelector('#e button').innerHTML='<svg class="octicon octicon-git-merge"></svg>Done';
+const saved = [...list.children];
+window.original = saved.map(el=>el.outerHTML);
+window.effects = [];
+for (const type of ['submit','click','change','input']) list.addEventListener(type, e => {
+  window.effects.push(type);
+  if(type==='submit') e.preventDefault();
+});
+</script>
+</html>
