@@ -2,8 +2,8 @@
 
 const InboxFilters = (() => {
   const names = {
-    all:'全部', focus:'专注模式', open:'开放', reopened:'重新打开',
-    merged:'已合并', closed:'已关闭', unknown:'未知'
+    get all(){return lx("All","全部")}, get focus(){return lx("Focus mode","专注模式")}, get open(){return lx("Open","开放")}, get reopened(){return lx("Reopened","重新打开")},
+    get merged(){return lx("Merged","已合并")}, get closed(){return lx("Closed","已关闭")}, get unknown(){return lx("Unknown","未知")}
   };
   const paths = {
     all:'M3 13 6 5h12l3 8v6H3z M3 13h5l1.5 2h5l1.5-2h5',
@@ -97,6 +97,7 @@ const InboxFilters = (() => {
         if (show) shown++;
       }
       for (const [key,{button,count}] of choices) {
+        if (button.childNodes[1].data !== names[key]) button.childNodes[1].data=names[key];
         button.setAttribute('aria-pressed',String(key === mode));
         count.textContent = String(counts[key]);
         button.disabled = !!warning;
@@ -106,9 +107,9 @@ const InboxFilters = (() => {
       keep.checked = include;
       keep.disabled = !!warning || mode === 'all' || mode === 'unknown';
       const extra = include && !keep.disabled ? counts.unknown : 0;
-      let message = '本页 ' + entries.length + ' 条，显示 ' + shown + ' 条';
-      if (extra) message += '（含未知 ' + extra + ' 条）';
-      if (!shown) message += '。点“恢复全部”查看其他通知。';
+      let message = lx("Total ","本页 ") + entries.length + lx(" · Showing "," 条，显示 ") + shown + lx(""," 条");
+      if (extra) message += lx(" (including ","（含未知 ") + extra + lx(" unknown)"," 条）");
+      if (!shown) message += lx(". Select Restore all for the full list.","。点“恢复全部”查看其他通知。");
       if (warning) message = warning;
       if (status.textContent !== message) status.textContent = message;
       return {mode, counts, shown, extra};

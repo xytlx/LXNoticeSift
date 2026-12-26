@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -175,9 +175,39 @@ code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
   dialog { padding:1rem }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+.lx-languages{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px;border-radius:10px;background:var(--langBg,#e9efed);border:1px solid var(--langLine,transparent)}
+.lx-languages button:is(#en,#zh){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:31px;height:auto;width:auto;cursor:pointer;line-height:1.4;font-size:13px;letter-spacing:0;font-weight:600;border-radius:7px;color:var(--langText,#34564c);background:none;border:1px solid transparent;box-shadow:none;padding:5px 11px;transition:background-color .15s}
+.lx-languages button:is(#en,#zh):hover{background:color-mix(in srgb,var(--langText,#34564c) 9%, transparent)}
+.lx-languages button:is(#en,#zh)[aria-pressed=true]{color:var(--langActive,#134535);background:var(--langSelect,white);box-shadow:0 1px 4px #122f371c,0 0 0 1px #122f3709}
+.lx-languages button:is(#en,#zh):focus-visible{outline:3px solid var(--langFocus,#357dc6);outline-offset:2px}
+@media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+:root{--bg:#f3f6fa;--ink:#112938;--line:#e1e9ef;--edge:#d9e3eb;--accent:#096b75;--deep:#005562;--muted:#52677b;--mint:#ddf4f6;--hover:#f0f8fa;--langText:#315767;--langBg:#e9f1f4;--langActive:#005561}
+body{min-height:100vh;background:linear-gradient(155deg,#e9f4f8,transparent 28%),var(--bg)}
+.wrap{max-width:1192px;width:92%}
+#logo{background:linear-gradient(140deg,#00828b,#0f4e69)}
+.wordmark{letter-spacing:-.047em}
+.bar{gap:15px;padding-block:10px;flex-wrap:wrap}
+.bar .solid{min-height:40px}
+.heading{margin:25px 0 21px}
+.title h1{font-weight:710;letter-spacing:-.03em}
+.offline{background:#f9ffff;border-color:#abd1d5;color:#0a606e}
+.card{border-radius:14px;box-shadow:0 2px 3px #1c3f5304,0 4px 14px #172c3b05}
+.layout{gap:19px;grid-template-columns:242px minmax(0,1fr)}
+#modes button[aria-pressed=true]{background:linear-gradient(120deg,#066f75,#0a5b71);box-shadow:0 2px 3px #003e541f}
+:lang(en) #modes::before{content:"Status"}
+.tip{border-radius:13px;color:#164355;border:1px solid #c7e3e9;background:linear-gradient(115deg,#e3f7f6,#dceff6)}
+.tip p{color:#28525e}
+.inbox{overflow:hidden}
+.chip{border-radius:5px}.meta{font-size:.805rem}
+[data-lxnoticesift-row=priority]{background:#f4fbf9}
+@media(max-width:1050px){.product{display:none}.bar{gap:9px}.wrap{width:95%}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.safe{display:none}}
 </style>
 </head>
-<body>
+<body data-workspace="LXNoticeSift">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5z M8.5 12l2.5 2.5 5-5"/></symbol>
@@ -197,7 +227,7 @@ code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
     <div class="wordmark"><span id="logo"></span>LXNoticeSift</div>
     <span class="product">GitHub 通知筛选</span>
     <span class="safe"><svg aria-hidden="true"><use href="#shield"/></svg>本地只读</span>
-    <button id="install" class="solid"><svg aria-hidden="true"><use href="#puzzle"/></svg>安装扩展</button>
+    <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><button id="install" class="solid"><svg aria-hidden="true"><use href="#puzzle"/></svg>安装扩展</button>
   </div>
 </header>
 <main class="wrap">
@@ -208,7 +238,7 @@ code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
     </div>
     <button id="append" class="outline"><svg aria-hidden="true"><use href="#plus"/></svg>模拟新通知</button>
   </div>
-  <noscript>请允许浏览器运行本地 JavaScript，再刷新此文件。</noscript>
+  <noscript>Enable JavaScript to use this demo. 请允许浏览器运行本地 JavaScript，再刷新此文件。</noscript>
   <div class="layout">
     <aside>
       <nav class="card" aria-label="通知筛选">
@@ -248,7 +278,7 @@ code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
       </div>
     </section>
   </div>
-  <footer><span>LXNoticeSift &nbsp; v0.1.2 &nbsp; · &nbsp; MIT</span><button id="restart">重置示例</button></footer>
+  <footer><span>LXNoticeSift &nbsp; v0.2.0 &nbsp; · &nbsp; MIT</span><button id="restart">重置示例</button></footer>
 </main>
 <dialog aria-labelledby="help-title">
   <div class="help-top">
@@ -266,6 +296,99 @@ code { color:var(--deep); font: .91em/1.6 Consolas,monospace; user-select:all }
   <p class="note">仅从可信来源加载。为支持站内切页，扩展可在 github.com 运行，只在通知页识别已加载的图标。移除时在扩展管理页点“删除”，再刷新通知页。</p>
   <button id="back" class="solid">返回试用</button>
 </dialog>
+<script>const lxKey='LXNoticeSift.language';
+function firstLanguage() {
+  try { return localStorage.getItem(lxKey)==='zh-CN'?'zh-CN':'en' } catch { return 'en' }
+}
+function rememberLanguage(code) {
+  try { localStorage.setItem(lxKey,code) } catch { /* Storage is optional, including for local files. */ }
+}
+function updateSwitch(english) {
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.getElementById('en').setAttribute('aria-pressed',String(english));
+  document.getElementById('zh').setAttribute('aria-pressed',String(!english));
+  document.querySelector('.lx-languages').setAttribute('aria-label',english?'Language':'语言');
+}
+
+// Bind only the initial page copy. User text, imported files and generated results are never traversed.
+const lxPage={
+  "LXNoticeSift · GitHub 通知筛选 | 离线试用": "LXNoticeSift · Notification filters",
+  "GitHub 通知筛选": "GitHub notification filters",
+  "本地只读": "Read only",
+  "安装扩展": "Install extension",
+  "通知收件箱": "Notification inbox",
+  "离线试用": "Offline demo",
+  "这里是虚构的 GitHub 通知。试试专注模式，筛选不会改变已读状态。": "Explore fictional notifications. Focus mode keeps your read status unchanged.",
+  "模拟新通知": "Simulate new mail",
+  "请允许浏览器运行本地 JavaScript，再刷新此文件。": "Enable JavaScript and reopen this local file.",
+  "通知筛选": "Notification filters",
+  "同时保留未知": "Keep unknowns",
+  "先看哪些通知？": "Where should I start?",
+  "示例通知": "Example notifications",
+  "全部通知": "All notifications",
+  "撤销": "Undo",
+  "恢复全部": "Restore all",
+  "这页没有匹配的通知。点“恢复全部”或切换示例页。": "Nothing matches on this page. Restore all or switch pages.",
+  "第": "Page",
+  "/ 2 页": "/ 2",
+  "上一页": "Previous",
+  "下一页": "Next",
+  "重置示例": "Reset demo",
+  "安装 LXNoticeSift 扩展": "Install LXNoticeSift",
+  "关闭说明": "Close guide",
+  "离线试用无需安装。在自己的 GitHub 通知页使用时，请在电脑上完成以下操作。": "You can try the demo offline. For your own GitHub notifications follow the steps on a desktop browser.",
+  "解压扩展包": "Extract the extension",
+  "找到同一版本的": "Locate this version of",
+  "，右键选择“全部解压缩”。保留解压后的文件夹。": ", choose Extract All and keep the folder.",
+  "打开扩展管理页": "Open your extensions page",
+  "在浏览器地址栏输入下方对应地址并回车，打开“开发人员模式”或“开发者模式”。": "Type the address for your browser and turn on Developer mode.",
+  "选择解压后的文件夹": "Select the extracted folder",
+  "点击“加载解压缩的扩展”或“加载已解压的扩展程序”，选中能直接看到": "Choose Load unpacked. Select the directory containing",
+  "的文件夹。": ".",
+  "打开或刷新通知页": "Open or refresh your inbox",
+  "在已登录的浏览器中前往": "In a signed-in browser open",
+  "。看到列表上方的 LXNoticeSift 筛选栏就可以用了。": ". Look for the LXNoticeSift filter bar above your notifications.",
+  "仅从可信来源加载。为支持站内切页，扩展可在 github.com 运行，只在通知页识别已加载的图标。移除时在扩展管理页点“删除”，再刷新通知页。": "Load only trusted extensions. Site access covers github.com for in-page navigation. Filtering uses loaded icons on notification pages. Remove the extension and reload the page to uninstall.",
+  "返回试用": "Back to demo"
+};
+let lxEnglish=typeof document!=='undefined' && firstLanguage()==='en';
+function lx(english,chinese) { return lxEnglish?english:chinese }
+function lxInstall(onChange) {
+  const setters=[];
+  function bind(value,put) {
+    const key=value.trim();
+    if (!Object.hasOwn(lxPage,key)) return;
+    const target=value.replace(key,()=>lxPage[key]);
+    setters.push(()=>put(lx(target,value)));
+  }
+  const tree=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node=tree.nextNode())) {
+    const ref=node;
+    if (!ref.parentElement.closest('svg,script,style,code,pre,textarea,[contenteditable],.lx-languages'))
+      bind(ref.data,v=>ref.data=v);
+  }
+  for (const el of document.querySelectorAll('[title],[aria-label],[placeholder],[alt],[label],[aria-description],[data-tip],[data-title]')) {
+    for(const key of ['title','aria-label','placeholder','alt','label','aria-description','data-tip','data-title']) {
+      if (el.hasAttribute(key)) bind(el.getAttribute(key),v=>el.setAttribute(key,v));
+    }
+  }
+  function apply() {
+    updateSwitch(lxEnglish);
+    for(const set of setters) set();
+  }
+  apply();
+  for (const id of ['en','zh']) {
+    document.getElementById(id).addEventListener('click',()=>{
+      if (lxEnglish===(id==='en')) return;
+      lxEnglish=id==='en';
+      rememberLanguage(lx('en','zh-CN'));
+      apply();
+      onChange();
+    });
+  }
+}
+</script>
 <script>'use strict';
 
 // Shared by the isolated extension world and the self-contained demo.
@@ -304,8 +427,8 @@ if (typeof module !== 'undefined') module.exports = InboxRules;
 
 const InboxFilters = (() => {
   const names = {
-    all:'全部', focus:'专注模式', open:'开放', reopened:'重新打开',
-    merged:'已合并', closed:'已关闭', unknown:'未知'
+    get all(){return lx("All","全部")}, get focus(){return lx("Focus mode","专注模式")}, get open(){return lx("Open","开放")}, get reopened(){return lx("Reopened","重新打开")},
+    get merged(){return lx("Merged","已合并")}, get closed(){return lx("Closed","已关闭")}, get unknown(){return lx("Unknown","未知")}
   };
   const paths = {
     all:'M3 13 6 5h12l3 8v6H3z M3 13h5l1.5 2h5l1.5-2h5',
@@ -399,6 +522,7 @@ const InboxFilters = (() => {
         if (show) shown++;
       }
       for (const [key,{button,count}] of choices) {
+        if (button.childNodes[1].data !== names[key]) button.childNodes[1].data=names[key];
         button.setAttribute('aria-pressed',String(key === mode));
         count.textContent = String(counts[key]);
         button.disabled = !!warning;
@@ -408,9 +532,9 @@ const InboxFilters = (() => {
       keep.checked = include;
       keep.disabled = !!warning || mode === 'all' || mode === 'unknown';
       const extra = include && !keep.disabled ? counts.unknown : 0;
-      let message = '本页 ' + entries.length + ' 条，显示 ' + shown + ' 条';
-      if (extra) message += '（含未知 ' + extra + ' 条）';
-      if (!shown) message += '。点“恢复全部”查看其他通知。';
+      let message = lx("Total ","本页 ") + entries.length + lx(" · Showing "," 条，显示 ") + shown + lx(""," 条");
+      if (extra) message += lx(" (including ","（含未知 ") + extra + lx(" unknown)"," 条）");
+      if (!shown) message += lx(". Select Restore all for the full list.","。点“恢复全部”查看其他通知。");
       if (warning) message = warning;
       if (status.textContent !== message) status.textContent = message;
       return {mode, counts, shown, extra};
@@ -426,32 +550,32 @@ const repos = {
   orbit: 'orbit-lab / skyline', summit: 'northpeak / atlas',
   layers: 'studio-kit / prism', seed: 'leaflet-lab / grove'
 };
-const examples = [
-  ['a','orbit',284,'修复深色模式下的图标对比度','请求你审查','3 分钟前','git-pull-request'],
-  ['b','layers',128,'为搜索框添加键盘快捷键','你参与了讨论','12 分钟前','git-merge'],
-  ['c','summit',96,'离线地图在缩放后出现空白','提到了你','26 分钟前','issue-reopened'],
-  ['d','seed',52,'讨论下一版的文档目录','你订阅了更新','43 分钟前','comment-discussion'],
-  ['e','orbit',271,'导出报告时文件名缺少日期','你创建的问题','1 小时前','issue-closed'],
-  ['f','layers',132,'补充表格组件的无障碍说明','分配给你','2 小时前','issue-opened'],
-  ['g','seed',47,'更新中文快速入门示例','你参与了讨论','3 小时前','git-merge'],
-  ['h','summit',101,'增加地图比例尺的单位切换','请求你审查','5 小时前','git-pull-request']
-];
-const incoming = [
-  ['i','seed',54,'增加新手引导的跳过选项','提到了你','刚刚','issue-opened'],
-  ['j','orbit',281,'修正移动端按钮间距','你参与了讨论','刚刚','git-merge']
-];
-const older = [
-  ['k','layers',101,'移动端网格在横屏时错位','分配给你','昨天','issue-opened'],
-  ['l','orbit',219,'移除旧版数据导出入口','你参与了讨论','昨天','git-pull-request-closed'],
-  ['m','summit',88,'收藏夹排序无法保存','提到了你','昨天','issue-reopened']
-];
-const reasons = {
-  open:'图标表示问题或拉取请求仍然开放。专注模式会突出这一行。',
-  reopened:'图标明确表示重新打开。若页面只显示普通开放图标，就按开放处理。',
-  merged:'拉取请求显示了合并图标。专注模式会暂时隐藏这一行。',
-  closed:'问题或拉取请求显示了关闭图标。专注模式会暂时隐藏这一行。',
-  unknown:'本条为讨论，图标没有给出可判定的状态。筛选时默认保留，以免漏看。'
-};
+function examples() {return [
+  ['a','orbit',284,lx("Improve icon contrast in dark mode","修复深色模式下的图标对比度"),lx("Review requested","请求你审查"),lx("3 min ago","3 分钟前"),'git-pull-request'],
+  ['b','layers',128,lx("Add keyboard shortcuts to search","为搜索框添加键盘快捷键"),lx("Participating","你参与了讨论"),lx("12 min ago","12 分钟前"),'git-merge'],
+  ['c','summit',96,lx("Blank offline map after zoom","离线地图在缩放后出现空白"),lx("Mentioned you","提到了你"),lx("26 min ago","26 分钟前"),'issue-reopened'],
+  ['d','seed',52,lx("Plan the next documentation outline","讨论下一版的文档目录"),lx("Subscribed","你订阅了更新"),lx("43 min ago","43 分钟前"),'comment-discussion'],
+  ['e','orbit',271,lx("Include dates in report filenames","导出报告时文件名缺少日期"),lx("Author","你创建的问题"),lx("1 hour ago","1 小时前"),'issue-closed'],
+  ['f','layers',132,lx("Document table accessibility","补充表格组件的无障碍说明"),lx("Assigned to you","分配给你"),lx("2 hours ago","2 小时前"),'issue-opened'],
+  ['g','seed',47,lx("Refresh the Chinese quick start","更新中文快速入门示例"),lx("Participating","你参与了讨论"),lx("3 hours ago","3 小时前"),'git-merge'],
+  ['h','summit',101,lx("Add a scale unit switch to the map","增加地图比例尺的单位切换"),lx("Review requested","请求你审查"),lx("5 hours ago","5 小时前"),'git-pull-request']
+]}
+function incoming() {return [
+  ['i','seed',54,lx("Let people skip the introduction","增加新手引导的跳过选项"),lx("Mentioned you","提到了你"),lx("Just now","刚刚"),'issue-opened'],
+  ['j','orbit',281,lx("Adjust button spacing on small screens","修正移动端按钮间距"),lx("Participating","你参与了讨论"),lx("Just now","刚刚"),'git-merge']
+]}
+function older() {return [
+  ['k','layers',101,lx("Fix landscape grid alignment","移动端网格在横屏时错位"),lx("Assigned to you","分配给你"),lx("Yesterday","昨天"),'issue-opened'],
+  ['l','orbit',219,lx("Remove the old export menu","移除旧版数据导出入口"),lx("Participating","你参与了讨论"),lx("Yesterday","昨天"),'git-pull-request-closed'],
+  ['m','summit',88,lx("Keep the chosen bookmark order","收藏夹排序无法保存"),lx("Mentioned you","提到了你"),lx("Yesterday","昨天"),'issue-reopened']
+]}
+function reasons() {return {
+  open:lx("The icon shows an open issue or pull request. Focus mode highlights it.","图标表示问题或拉取请求仍然开放。专注模式会突出这一行。"),
+  reopened:lx("A distinct icon marks a reopened item. A normal open icon counts as open.","图标明确表示重新打开。若页面只显示普通开放图标，就按开放处理。"),
+  merged:lx("This pull request has a merged icon. Focus mode hides this row temporarily.","拉取请求显示了合并图标。专注模式会暂时隐藏这一行。"),
+  closed:lx("A closed icon marks this issue or pull request. Focus mode hides it temporarily.","问题或拉取请求显示了关闭图标。专注模式会暂时隐藏这一行。"),
+  unknown:lx("The discussion icon shows no clear state. Unknown items stay visible by default.","本条为讨论，图标没有给出可判定的状态。筛选时默认保留，以免漏看。")
+}}
 
 function add(parent,tag,text,cls) {
   const el = document.createElement(tag);
@@ -487,7 +611,7 @@ function makeExample([id,repo,no,title,reason,time,token]) {
   chip.prepend(svg);
   add(summary,'span',time,'time');
   summary.append(symbol('down'));
-  add(details,'p',reasons[state]);
+  add(details,'p',reasons()[state]);
   return [row,InboxFilters.identify(row)];
 }
 
@@ -500,20 +624,20 @@ const filters = InboxFilters.create({
 
 function refresh() {
   const {mode,shown,counts} = filters.update(entries);
-  get('current').textContent = mode==='all' ? '全部通知' : InboxFilters.names[mode];
+  get('current').textContent = mode==='all' ? lx("All notifications","全部通知") : InboxFilters.names[mode];
   get('empty').hidden = shown>0;
-  get('tip-title').textContent = mode==='all' ? '先看哪些通知？' : '为什么看到这些？';
+  get('tip-title').textContent = mode==='all' ? lx("Where should I start?","先看哪些通知？") : lx("Why these results?","为什么看到这些？");
   get('tip-text').textContent = mode==='all'
-    ? '点“专注模式”突出 '+counts.focus+' 条开放或重新打开的通知。展开任一示例，查看判断依据。'
-    : mode==='unknown' ? '图标无法确定状态时归为未知。没有证据时不会根据标题猜测。'
-    : (mode==='focus' ? '绿色竖线标出开放和重新打开的通知。' : '已按图标筛出“'+InboxFilters.names[mode]+'”。')+
-       (get('keep').checked ? '未知项默认保留，取消勾选可暂时隐藏。' : '已隐藏未知项，重新勾选可保留。');
+    ? lx("Choose Focus mode to highlight ","点“专注模式”突出 ")+counts.focus+lx(" open or reopened notifications. Expand any row to see how it was classified."," 条开放或重新打开的通知。展开任一示例，查看判断依据。")
+    : mode==='unknown' ? lx("Unrecognized icons count as unknown. Titles are never used to guess a status.","图标无法确定状态时归为未知。没有证据时不会根据标题猜测。")
+    : (mode==='focus' ? lx("A green line marks open and reopened items. ","绿色竖线标出开放和重新打开的通知。") : lx("Showing items marked “","已按图标筛出“")+InboxFilters.names[mode]+lx('”. ','”。'))+
+       (get('keep').checked ? lx("Unknowns are included by default. Clear the checkbox to hide them.","未知项默认保留，取消勾选可暂时隐藏。") : lx("Unknowns hidden. Select the checkbox to include them.","已隐藏未知项，重新勾选可保留。"));
 }
-function load(number) {
+function load(number,keep=false) {
   page = number;
-  filters.clear();
+  if (!keep) filters.clear();
   get('list').replaceChildren();
-  entries = (page===1 ? (added ? [...incoming,...examples] : examples) : older).map(makeExample);
+  entries = (page===1 ? (added ? [...incoming(),...examples()] : examples()) : older()).map(makeExample);
   get('number').textContent = page;
   get('prev').disabled = page===1;
   get('next').disabled = page===2;
@@ -522,13 +646,13 @@ function load(number) {
 }
 
 get('append').addEventListener('click',()=>{
-  const newRows = incoming.map(makeExample);
+  const newRows = incoming().map(makeExample);
   get('list').prepend(...newRows.map(([row])=>row));
   entries.unshift(...newRows);
   added = true;
   get('append').disabled = true;
   refresh();
-  get('status').textContent += ' · 新增 2 条，已按当前条件筛选';
+  get('status').textContent += lx(" · Added 2 and applied the current filter"," · 新增 2 条，已按当前条件筛选");
 });
 get('restart').addEventListener('click',()=>{ added = false; load(1); });
 get('next').addEventListener('click',()=>load(2));
@@ -536,6 +660,11 @@ get('prev').addEventListener('click',()=>load(1));
 const dialog = document.querySelector('dialog');
 get('install').addEventListener('click',()=>dialog.showModal());
 for (const id of ['close','back']) get(id).addEventListener('click',()=>dialog.close());
+lxInstall(()=>{
+  const open=new Set(entries.filter(([row])=>row.querySelector('details').open).map(([row])=>row.id));
+  load(page,true);
+  for (const [row] of entries) if(open.has(row.id))row.querySelector('details').open=true;
+});
 load(1);
 </script>
 <!--

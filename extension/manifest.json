@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "LXNoticeSift · GitHub 通知筛选",
-  "version": "0.1.2",
-  "description": "在 GitHub 通知页按当前图标筛选本页消息。保留未知项，本地只读，随时恢复。",
+  "name": "LXNoticeSift",
+  "version": "0.2.0",
+  "description": "Filter loaded GitHub notifications by their visible icons. Keep unknown states and restore the original view.",
   "content_scripts": [
     {
       "matches": [
         "https://github.com/*"
       ],
       "js": [
+        "locale.js",
         "core.js",
         "filters.js",
         "content.js"
@@ -21,5 +22,8 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
-  }
+  },
+  "permissions": [
+    "storage"
+  ]
 }

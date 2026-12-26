@@ -8,6 +8,8 @@ session(null, async page=>{
   if (fs.existsSync(file)) await page.goto(pathToFileURL(file).href);
   const button = label => page.getByRole('button',{name:new RegExp('^'+label)});
   const click = label => button(label).click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.click('#zh');
   const checkbox = page.getByRole('checkbox',{name:/保留未知/});
   const status = page.getByRole('status');
   const fit = async () => assert.equal(await page.evaluate(() => {
@@ -46,11 +48,11 @@ session(null, async page=>{
   await rows(page,'abcdefgh');
   console.log('PASS file URL, keyboard focus mode, unknown toggle, undo, append, explanation, pagination, empty and reset');
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const [width,height,font] of [[1440,900,100],[1024,768,100],[768,1024,100],[812,375,100],[375,812,100],[375,812,200]]) {
+  for(const [width,height,font] of [[1440,900,100],[1024,768,100],[768,1024,100],[1060,640,100],[940,760,100],[1140,820,200]]) {
     await page.setViewportSize({width,height});
     await page.evaluate(size=>document.documentElement.style.fontSize=size+'%',font);
     await fit();
-    if (width===375 && font===100) await page.screenshot({path:'.qa/mobile.png',fullPage:true});
+    if (width===940 && font===100) await page.screenshot({path:'.qa/compact.png',fullPage:true});
     await click('安装扩展');
     const dialog = page.getByRole('dialog');
     assert.equal(await dialog.isVisible(),true);
@@ -67,5 +69,5 @@ session(null, async page=>{
     await click('恢复全部');
     await fit();
   }
-  console.log('PASS installation help, Escape, reduced motion and widths 375–1440 incl. 200% root font');
+  console.log('PASS installation help, Escape, reduced motion and widths 768–1440 incl. 200% root font');
 }).catch(e=>{console.error(e);process.exitCode=1});

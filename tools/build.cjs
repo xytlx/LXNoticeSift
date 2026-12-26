@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const {version,icons} = JSON.parse(read('extension/manifest.json'));
 const parts = {
   version, favicon:fs.readFileSync(path.join(root,'extension',icons['32'])).toString('base64'),
-  styles:read('demo/style.css'),core:read('extension/core.js'),
+  locale:read('demo/locale.js'),styles:read('demo/style.css'),core:read('extension/core.js'),
   filters:read('extension/filters.js'),demo:read('demo/demo.js')
 };
 const output = read('demo/index.html').replace('</body>',()=>'<!--\n'+read('LICENSE').replace(/\r\n/g,'\n')+'\n-->\n</body>').replace(/{{(\w+)}}/g,(_,name)=>{

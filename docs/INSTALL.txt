@@ -1,4 +1,19 @@
-LXNoticeSift 0.1.2  |  电脑端安装说明
+LXNoticeSift 0.2.0 | Desktop
+
+Open LXNoticeSift.html to try the offline sample. Use Focus mode to show
+five of eight rows, including an unknown status. Restore all resets it.
+
+To use the extension, extract LXNoticeSift-Extension.zip and keep the folder.
+Visit edge://extensions/ or chrome://extensions/ and enable Developer mode.
+Choose Load unpacked and select the folder containing manifest.json.
+Reload https://github.com/notifications in a signed-in browser.
+The extension runs on github.com for in-page navigation. Its storage
+permission saves only your language locally. It sends no messages.
+Remove it on the extension management page and reload to uninstall.
+
+仅在扩展中使用本地存储权限同步语言。筛选记录只在页面内存中。
+
+LXNoticeSift 0.2.0  |  电脑端安装说明
 
 只想试用？双击单独提供的 LXNoticeSift.html，用 Edge 或 Chrome 打开。
 点“专注模式”，第一屏示例应从 8 条变成 5 条。点“恢复全部”回到 8 条。

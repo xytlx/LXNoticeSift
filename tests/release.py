@@ -29,6 +29,9 @@ def verify():
     tracked = subprocess.check_output(['git','ls-files','-z'], cwd=ROOT).decode().strip(chr(0)).split(chr(0))
     source = {n: ROOT / n for n in tracked}
     ext = {k[10:]: v for k, v in source.items() if k.startswith('extension/')}
+    ext['RIGHTS.md'] = ROOT / 'RIGHTS.md'
+    folder = 'LXNoticeSift-' + json.loads((ROOT/'package.json').read_text(encoding='utf8'))['version']
+    source = {folder + '/' + key:file for key,file in source.items()}
     ext['LICENSE'] = ROOT / 'LICENSE'
     ext['INSTALL.txt'] = ROOT / 'docs/INSTALL.txt'
     dest = ROOT / '.qa'
@@ -49,14 +52,14 @@ def verify():
                 archive.extractall(temp / name)
                 print('Verified',name,len(entries),'files',flush=True)
         manifest = json.loads((temp/'Extension/manifest.json').read_text(encoding='utf8'))
-        check(manifest['manifest_version']==3 and not manifest.get('permissions')
+        check(manifest['manifest_version']==3 and manifest.get('permissions') == ['storage']
               and not manifest.get('host_permissions') and not manifest.get('background'), 'unexpected capabilities')
         check([item['matches'] for item in manifest['content_scripts']]==[['https://github.com/*']], 'unexpected site')
-        check(manifest['version'] == json.loads((temp/'Source/package.json').read_text())['version'], 'version mismatch')
+        check(manifest['version'] == json.loads((temp/'Source'/folder/'package.json').read_text())['version'], 'version mismatch')
         for size,file in manifest['icons'].items():
             png = (temp/'Extension'/file).read_bytes()
             check(png[:8]==bytes.fromhex('89504e470d0a1a0a') and png[16:24]==int(size).to_bytes(4,'big')*2, 'bad icon')
-        source_dir = temp/'Source'
+        source_dir = temp/'Source'/folder
         def node(*args):
             subprocess.run(['node', *args], check=True, cwd=source_dir)
         node('--test')

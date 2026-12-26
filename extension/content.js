@@ -16,14 +16,14 @@
   function makePanel() {
     const host = document.createElement('div');
     host.id = 'lxnoticesift-panel';
-    host.lang = 'zh-CN';
+    host.lang = lx('en','zh-CN');
     host.setAttribute('data-turbo-temporary','');
     const root = host.attachShadow({mode:'open'});
     const css = new CSSStyleSheet();
     css.replaceSync(`
       :host { all:initial; display:block; min-width:0; width:100%; grid-column:1/-1; margin:12px 0;
         color-scheme:light dark; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
-        --bg:#fff;--ink:#182c36;--dim:#455769;--line:#d1d9e0;--pale:#e4f7f3;--teal:#07665b;--on:#065e51 }
+        --bg:#fff;--ink:#182c36;--dim:#455769;--line:#d1d9e0;--pale:#e4f7f3;--teal:#06636a;--on:#065e51 }
       :host([data-dark]) {--bg:#161b22;--ink:#f0f6fc;--dim:#b3c1cc;--line:#424d58;--pale:#173d3b;--teal:#63e1c9;--on:#a6f6e7}
       section { background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 14px }
       div,b,label,button { display:flex; flex-wrap:wrap; align-items:center; gap:6px }
@@ -44,6 +44,10 @@
       label { margin-left:auto; min-height:32px; cursor:pointer }
       input { width:16px; height:16px; margin:0; accent-color:#08766a }
       [role=status] { overflow-wrap:anywhere }
+      .languages { border-radius:8px; border:1px solid var(--line); padding:2px; gap:2px; margin:0 }
+      .languages button { font-size:13px; min-height:32px; border-radius:6px; padding:3px 8px }
+      section { border-radius:13px; box-shadow:0 2px 6px #1a334309; border-top:3px solid var(--teal) }
+      button[aria-pressed=true] { border-color:transparent; box-shadow:inset 0 0 0 1px var(--teal) }
       @media (pointer:coarse) {button,label { min-height:44px }}
       @media (prefers-reduced-motion:reduce) {button {transition:none}}
     `);
@@ -56,13 +60,13 @@
       return el;
     }
     const region = add(root,'section');
-    region.setAttribute('aria-label','LXNoticeSift 通知筛选');
+    region.setAttribute('aria-label',lx("LXNoticeSift notification filters","LXNoticeSift 通知筛选"));
     const top = add(region,'div');
     add(top,'b','LXNoticeSift').prepend(InboxFilters.icon('logo'));
-    add(top,'small','本地只读 · 专注模式突出开放和重新打开的通知');
-    const undo = add(top,'button','撤销');
+    const hint=add(top,'small',lx("Local · Focus highlights open and reopened items","本地只读 · 专注模式突出开放和重新打开的通知"));
+    const undo = add(top,'button',lx("Undo","撤销"));
     undo.prepend(InboxFilters.icon('undo'));
-    const reset = add(top,'button','恢复全部');
+    const reset = add(top,'button',lx("Restore all","恢复全部"));
     const modes = add(region,'div');
     const bottom = add(region,'div');
     const status = add(bottom,'p');
@@ -70,8 +74,29 @@
     const label = add(bottom,'label');
     const keep = add(label,'input');
     keep.type = 'checkbox';
-    label.append('同时保留未知');
-    return {host, filters:InboxFilters.create({modes,keep,undo,reset,status},schedule)};
+    label.append(lx("Keep unknowns","同时保留未知"));
+    const languages = add(top,'div');
+    languages.className='languages';
+    languages.setAttribute('role','group');
+    const english=add(languages,'button','English');
+    english.lang='en';
+    const chinese=add(languages,'button','简体中文');
+    chinese.lang='zh-CN';
+    english.onclick=()=>chooseLanguage('en');
+    chinese.onclick=()=>chooseLanguage('zh-CN');
+    function relabel(){
+      host.lang=lx('en','zh-CN');
+      languages.setAttribute('aria-label',lx('Language','语言'));
+      english.setAttribute('aria-pressed',String(lxEnglish));
+      chinese.setAttribute('aria-pressed',String(!lxEnglish));
+      region.setAttribute('aria-label',lx('LXNoticeSift notification filters','LXNoticeSift 通知筛选'));
+      hint.textContent=lx('Local · Focus highlights open and reopened items','本地只读 · 专注模式突出开放和重新打开的通知');
+      undo.lastChild.data=lx('Undo','撤销');
+      reset.textContent=lx('Restore all','恢复全部');
+      label.lastChild.data=lx('Keep unknowns','同时保留未知');
+    }
+    relabel();
+    return {host, relabel, filters:InboxFilters.create({modes,keep,undo,reset,status},schedule)};
   }
 
   let panel, frame = 0, route = '', marked = new Set();
@@ -126,14 +151,14 @@
       const malformed = rows.some(row=>row.querySelector(rowSelector) || !row.querySelector('.notification-list-item-link'));
       const checked = document.querySelector('.notifications-list-item input[type=checkbox]:checked, .js-notifications-mark-all-prompt:checked');
       let warning = '';
-      if (orphans || malformed) warning = '通知结构有变化，已暂停筛选并恢复原样。请刷新页面。';
+      if (orphans || malformed) warning = lx("The page changed. Filtering paused and rows restored. Refresh the page.","通知结构有变化，已暂停筛选并恢复原样。请刷新页面。");
       else if (!rows.length) warning = document.querySelector('.js-notifications-blankslate')
-        ? '本页暂无通知。' : '未识别到通知列表。可能还在加载或页面结构已变，已保留原样。';
-      else if (checked) warning = '检测到 GitHub 已勾选通知，已恢复原样。取消勾选后可重新筛选。';
+        ? lx("No notifications on this page.","本页暂无通知。") : lx("No supported list found. It may be loading or the page may have changed. All rows retained.","未识别到通知列表。可能还在加载或页面结构已变，已保留原样。");
+      else if (checked) warning = lx("Selected GitHub rows detected. Filters cleared. Deselect them to resume.","检测到 GitHub 已勾选通知，已恢复原样。取消勾选后可重新筛选。");
 
       const entries = warning ? [] : rows.map(el=>[el,InboxFilters.identify(el)]);
       if (!warning && !entries.some(([,s])=>s!=='unknown')) {
-        warning = '未识别到明确状态，已保留原样。可能全是未知类型或图标已变。';
+        warning = lx("No recognizable status icons. All rows retained.","未识别到明确状态，已保留原样。可能全是未知类型或图标已变。");
       }
       const active = new Set(warning ? [] : entries.map(([el])=>el));
       for (const el of [...marked,...document.querySelectorAll(marker)]) {
@@ -143,7 +168,7 @@
       panel.filters.update(entries,warning);
     } catch {
       release();
-      panel.filters.update([],'读取页面时出错，已恢复原样。请刷新后再试。');
+      panel.filters.update([],lx("Could not read the page. Rows restored. Try refreshing.","读取页面时出错，已恢复原样。请刷新后再试。"));
     } finally {
       sheet.disabled = false;
     }
@@ -152,6 +177,32 @@
   function schedule() {
     if (panel && !frame) frame = requestAnimationFrame(scan);
   }
+  let languageRevision=0, preferenceRead=false;
+  function updateLanguage(value) {
+    lxEnglish=value!=='zh-CN';
+    panel?.relabel();
+    schedule();
+  }
+  async function chooseLanguage(value) {
+    languageRevision++;
+    updateLanguage(value);
+    try { await chrome.storage.local.set({language:value}) } catch { /* use this page only */ }
+  }
+  async function readLanguage() {
+    if (preferenceRead) return;
+    preferenceRead=true;
+    const revision=languageRevision;
+    try {
+      chrome.storage.onChanged.addListener((changes,area)=>{
+        if(area==='local' && changes.language) {
+          languageRevision++;
+          updateLanguage(changes.language.newValue);
+        }
+      });
+      const {language}=await chrome.storage.local.get('language');
+      if (languageRevision===revision) updateLanguage(language);
+    } catch { /* The active controls still work if storage is unavailable. */ }
+  }
   function navigate() {
     if (!InboxRules.inbox(location.pathname)) return unmount();
     const key = location.pathname + location.search;
@@ -159,6 +210,7 @@
       unmount();
       route = key;
       panel = makePanel();
+      readLanguage();
       document.adoptedStyleSheets = [...document.adoptedStyleSheets,sheet];
       observer.observe(document.documentElement,{
         childList:true,subtree:true,attributes:true,

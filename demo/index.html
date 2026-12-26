@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/png;base64,{{favicon}}">
 <style>{{styles}}</style>
 </head>
-<body>
+<body data-workspace="LXNoticeSift">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5z M8.5 12l2.5 2.5 5-5"/></symbol>
@@ -28,7 +28,7 @@
     <div class="wordmark"><span id="logo"></span>LXNoticeSift</div>
     <span class="product">GitHub 通知筛选</span>
     <span class="safe"><svg aria-hidden="true"><use href="#shield"/></svg>本地只读</span>
-    <button id="install" class="solid"><svg aria-hidden="true"><use href="#puzzle"/></svg>安装扩展</button>
+    <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><button id="install" class="solid"><svg aria-hidden="true"><use href="#puzzle"/></svg>安装扩展</button>
   </div>
 </header>
 <main class="wrap">
@@ -39,7 +39,7 @@
     </div>
     <button id="append" class="outline"><svg aria-hidden="true"><use href="#plus"/></svg>模拟新通知</button>
   </div>
-  <noscript>请允许浏览器运行本地 JavaScript，再刷新此文件。</noscript>
+  <noscript>Enable JavaScript to use this demo. 请允许浏览器运行本地 JavaScript，再刷新此文件。</noscript>
   <div class="layout">
     <aside>
       <nav class="card" aria-label="通知筛选">
@@ -97,6 +97,7 @@
   <p class="note">仅从可信来源加载。为支持站内切页，扩展可在 github.com 运行，只在通知页识别已加载的图标。移除时在扩展管理页点“删除”，再刷新通知页。</p>
   <button id="back" class="solid">返回试用</button>
 </dialog>
+<script>{{locale}}</script>
 <script>{{core}}</script>
 <script>{{filters}}</script>
 <script>{{demo}}</script>

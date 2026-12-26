@@ -1,15 +1,19 @@
 {
   "name": "lxnoticesift",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
-  "description": "Read-only local filters for the visible state of GitHub notifications",
-  "engines": { "node": ">=20" },
+  "description": "Filter loaded GitHub notifications locally without changing their read state.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node tools/build.cjs",
     "test": "node --test",
     "check": "node tools/build.cjs --check && node --test",
     "browser": "node tests/demo.cjs && node tests/extension.cjs"
   },
-  "devDependencies": { "playwright": "1.62.1" }
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
 }
