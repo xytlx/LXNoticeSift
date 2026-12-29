@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LXNoticeSift",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Filter loaded GitHub notifications by their visible icons. Keep unknown states and restore the original view.",
   "content_scripts": [
     {

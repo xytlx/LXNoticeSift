@@ -1,5 +1,8 @@
 # LXNoticeSift
 
+**0.2.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Filter loaded GitHub notifications locally without changing their read state.
 
 [**Download LXNoticeSift.html**](https://github.com/xytlx/LXNoticeSift/releases/latest/download/LXNoticeSift.html) · [All downloads](https://github.com/xytlx/LXNoticeSift/releases/latest) · [Chinese guide](README.zh-CN.md)
